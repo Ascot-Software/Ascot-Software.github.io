@@ -4,7 +4,6 @@ import {
   BufferGeometry,
   Color,
   CustomBlending,
-  LinearFilter,
   Mesh,
   OneFactor,
   OneMinusDstColorFactor,
@@ -27,8 +26,7 @@ import {
   raysVertex,
 } from "./shaders.js";
 
-const SWAY_SEGMENTS = [98, 52];
-const WORLD = { width: FRAME.width / UNITS_PER_WORLD, height: FRAME.height / UNITS_PER_WORLD };
+const SWAY_CELL = 28;
 const loader = new TextureLoader();
 
 const frameUniforms = () => ({
@@ -48,18 +46,31 @@ const layerMaterial = (settings) =>
 export async function loadTexture(url) {
   const texture = await loader.loadAsync(url);
   texture.premultiplyAlpha = true;
-  texture.generateMipmaps = false;
-  texture.minFilter = LinearFilter;
   return texture;
 }
 
-export function createImage({ sway = [] }, texture, { theta }) {
+function framePlane([left, top, right, bottom], cell) {
+  const width = right - left;
+  const height = bottom - top;
+  const geometry = new PlaneGeometry(
+    width / UNITS_PER_WORLD,
+    height / UNITS_PER_WORLD,
+    cell ? Math.ceil(width / cell) : 1,
+    cell ? Math.ceil(height / cell) : 1,
+  );
+  return geometry.translate(
+    (left + right - FRAME.width) / 2 / UNITS_PER_WORLD,
+    (FRAME.height - top - bottom) / 2 / UNITS_PER_WORLD,
+    0,
+  );
+}
+
+export function createImage({ bounds, sway = [] }, texture, { theta }) {
   const pack = (pick) =>
     Array.from(
       { length: MAX_REGIONS },
       (_, index) => new Vector4(...(sway[index] ? pick(sway[index]) : [0, 0, 0, 0])),
     );
-  const segments = sway.length ? SWAY_SEGMENTS : [1, 1];
   const material = layerMaterial({
     vertexShader: imageVertex,
     fragmentShader: imageFragment,
@@ -75,7 +86,7 @@ export function createImage({ sway = [] }, texture, { theta }) {
       },
     },
   });
-  return [new Mesh(new PlaneGeometry(WORLD.width, WORLD.height, ...segments), material)];
+  return [new Mesh(framePlane(bounds, sway.length ? SWAY_CELL : 0), material)];
 }
 
 function createRays({ strength }, texture, { theta }) {
@@ -92,7 +103,7 @@ function createRays({ strength }, texture, { theta }) {
       uStrength: { value: strength },
     },
   });
-  return new Mesh(new PlaneGeometry(WORLD.width, WORLD.height), material);
+  return new Mesh(framePlane([0, 0, FRAME.width, FRAME.height]), material);
 }
 
 function createMotes({ bounds, count, seed, size }, texture, { theta, pixelsPerUnit }, scale) {
@@ -126,7 +137,7 @@ function createMotes({ bounds, count, seed, size }, texture, { theta, pixelsPerU
       uMap: { value: texture },
       uTheta: theta,
       uPixelsPerUnit: pixelsPerUnit,
-      uColor: { value: new Color(1, 0.95, 0.78) },
+      uColor: { value: new Color(1, 0.9, 0.62) },
     },
   });
   const points = new Points(geometry, material);
