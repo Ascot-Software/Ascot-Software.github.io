@@ -1,11 +1,11 @@
 {
   "name": "Ascot Software",
   "short_name": "Ascot",
-  "description": "Ascot Software builds dependable, AI-enabled systems and software for healthcare and real estate teams.",
+  "description": "AI is complex, we make it simple, with tools that anyone (yes anyone) can use.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f2eb",
-  "theme_color": "#f6f2eb",
+  "background_color": "#1c3328",
+  "theme_color": "#1c3328",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
