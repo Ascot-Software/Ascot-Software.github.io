@@ -44,26 +44,40 @@ body {
   }
 }
 
+.brand {
+  position: fixed;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0;
+  padding: clamp(1rem, 2.4vw, 2rem);
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: clamp(1.2rem, 0.95rem + 0.7vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow:
+    0.04em 0.05em 0 rgb(14 34 25 / 0.85),
+    0 0.1em 0.6em rgb(8 26 19 / 0.7);
+}
+
+.brand img {
+  width: 2.1em;
+  height: 2.1em;
+  filter: drop-shadow(0 0.15em 0.5em rgb(8 26 19 / 0.5));
+}
+
 main {
   position: fixed;
   inset: 0;
   display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: clamp(1rem, 3.5vh, 2.25rem);
+  place-items: center;
   padding: clamp(1.25rem, 5vw, 4rem);
   padding-bottom: calc(clamp(1.25rem, 5vw, 4rem) + 6vh);
-}
-
-h1 {
-  margin: 0;
-}
-
-.logo {
-  display: block;
-  width: clamp(5.5rem, min(15vw, 19vh), 10.5rem);
-  height: auto;
-  filter: drop-shadow(0 0.35rem 1.1rem rgb(8 26 19 / 0.5));
 }
 
 .mission {
