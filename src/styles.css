@@ -68,6 +68,9 @@ body {
 .brand img {
   width: 1.6em;
   height: 1.6em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0.07em #fff;
   filter: drop-shadow(0 0.15em 0.5em rgb(8 26 19 / 0.5));
 }
 
