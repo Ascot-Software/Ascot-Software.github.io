@@ -8,6 +8,7 @@ The Ascot Software website: a single page with an animated forest scene, served 
 - Vite for local development and production builds
 - Three.js for the scene
 - Plain HTML and CSS for the page
+- Anton for the mission text, served from the site through `@fontsource/anton`
 
 ## Run locally
 
