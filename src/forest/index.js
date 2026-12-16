@@ -8,6 +8,8 @@ const OVERSCAN = 1.035;
 const MAX_PIXEL_RATIO = 2;
 const GROUND_BIAS = 0.62;
 const HALF_HEIGHT = FRAME.height / UNITS_PER_WORLD / 2;
+const SCROLL_DROP = 0.4;
+const SCROLL_PUSH = (SCROLL_DROP * REFERENCE_DISTANCE) / HALF_HEIGHT;
 
 async function buildScene(shared) {
   const textures = await Promise.all(LAYERS.map((layer) => loadTexture(layer.image)));
@@ -25,7 +27,7 @@ async function buildScene(shared) {
   return scene;
 }
 
-export async function createForest(canvas) {
+export async function createForest(canvas, scrolled) {
   const renderer = new WebGLRenderer({ canvas, powerPreference: "high-performance" });
   renderer.outputColorSpace = LinearSRGBColorSpace;
   renderer.setClearColor("#1c3328");
@@ -45,9 +47,12 @@ export async function createForest(canvas) {
     400,
   );
 
+  let size = {};
   const resize = () => {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
+    if (width === size.width && height === size.height) return;
+    size = { width, height };
     renderer.setPixelRatio(pixelRatio);
     renderer.setSize(width, height, false);
     const aspect = width / height;
@@ -67,18 +72,19 @@ export async function createForest(canvas) {
       (height * pixelRatio) / (2 * slope * (shown.height / FRAME.height));
   };
 
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const render = (milliseconds) => {
     const theta = ((milliseconds / 1000 / LOOP_SECONDS) % 1) * TAU;
     shared.theta.value = theta;
+    const lowered = still ? 0 : scrolled();
     camera.position.set(
       0.05 * Math.sin(theta),
-      0.025 * Math.sin(theta * 2 + 0.6),
-      0.07 * Math.sin(theta + 1.3),
+      0.025 * Math.sin(theta * 2 + 0.6) - SCROLL_DROP * lowered,
+      0.07 * Math.sin(theta + 1.3) - SCROLL_PUSH * lowered,
     );
     renderer.render(scene, camera);
   };
 
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const frame = (milliseconds) => {
     render(milliseconds);
     if (!still) requestAnimationFrame(frame);

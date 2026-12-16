@@ -1,6 +1,7 @@
 # Ascot Software
 
-The Ascot Software website: a single page with an animated forest scene, served at
+The Ascot Software website: a single page with an animated forest scene and a list of what we're
+working on, served at
 [ascotsoftware.com](https://ascotsoftware.com).
 
 ## Stack
@@ -54,7 +55,10 @@ How it works:
   `LOOP_SECONDS`, so the last frame matches the first.
 - **Screen sizes.** The frame covers the viewport. Wide screens crop the top and bottom, narrow
   screens crop the sides.
-- **Reduced motion.** The scene renders one still frame when the visitor asks for less motion.
+- **Scrolling.** As the page scrolls down its first screen, the camera lowers and moves forward, so
+  near layers rise faster than far ones. The forward move keeps every layer's bottom edge in place.
+- **Reduced motion.** The scene renders one still frame when the visitor asks for less motion, and
+  does not move with scrolling.
 
 To replace the artwork, export each layer at the same framing, crop it to its artwork and
 overwrite the file in `src/forest/layers/`. Update its `bounds` in `layout.js` when the crop moves.

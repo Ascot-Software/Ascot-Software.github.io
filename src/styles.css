@@ -13,23 +13,20 @@
   box-sizing: border-box;
 }
 
-html,
 body {
-  height: 100%;
   margin: 0;
-}
-
-body {
-  overflow: hidden;
-  background: linear-gradient(#2f5746, #1c3328 60%, #16241c);
+  background: linear-gradient(#2f5746, #1c3328 60%, #16241c) fixed;
+  color: #fff;
 }
 
 #forest {
   position: fixed;
   inset: 0;
+  z-index: -1;
   display: block;
   width: 100%;
   height: 100%;
+  height: 100lvh;
   opacity: 0;
   transition: opacity 0.8s ease-out;
 }
@@ -59,7 +56,6 @@ body {
   line-height: 1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #fff;
   text-shadow:
     0.04em 0.05em 0 rgb(14 34 25 / 0.85),
     0 0.1em 0.6em rgb(8 26 19 / 0.7);
@@ -74,11 +70,12 @@ body {
   filter: drop-shadow(0 0.15em 0.5em rgb(8 26 19 / 0.5));
 }
 
-main {
-  position: fixed;
-  inset: 0;
+.hero {
+  position: relative;
   display: grid;
   place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
   padding: clamp(1.25rem, 5vw, 4rem);
   padding-bottom: calc(clamp(1.25rem, 5vw, 4rem) + 6vh);
 }
@@ -93,7 +90,7 @@ main {
   text-align: center;
   text-transform: uppercase;
   text-wrap: balance;
-  color: #fff;
+  opacity: calc(1 - var(--scroll, 0) * 2.5);
   text-shadow:
     0.03em 0.04em 0 rgb(14 34 25 / 0.85),
     0 0.08em 0.5em rgb(8 26 19 / 0.6);
@@ -101,4 +98,132 @@ main {
 
 .mission span {
   display: block;
+}
+
+.next {
+  position: absolute;
+  bottom: clamp(1rem, 4vh, 2.5rem);
+  left: 50%;
+  padding: 0.75rem;
+  translate: -50% 0;
+  opacity: calc(1 - var(--scroll, 0) * 6);
+  color: #fff;
+  filter: drop-shadow(0 0.1rem 0.35rem rgb(8 26 19 / 0.8));
+}
+
+.next svg {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.work {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 32vh clamp(1.25rem, 5vw, 4rem) clamp(2rem, 8vh, 5rem);
+  background: linear-gradient(
+    rgb(16 34 26 / 0),
+    rgb(16 34 26 / 0.45) 11vh,
+    rgb(16 34 26 / 0.88) 21vh,
+    #10221a 30vh
+  );
+}
+
+.work h2 {
+  margin: 0;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: clamp(1.6rem, 1.1rem + 2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: clamp(0.8rem, 4vw, 1.75rem);
+  row-gap: 0.4rem;
+  align-items: center;
+  max-width: 36rem;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.05);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease-out,
+    border-color 0.2s ease-out;
+}
+
+.project:hover,
+.project:focus-visible {
+  border-color: rgb(255 255 255 / 0.5);
+  background: rgb(255 255 255 / 0.1);
+}
+
+.project:focus-visible,
+.next:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.project img {
+  grid-row: span 3;
+  width: clamp(2.75rem, 14vw, 5rem);
+  height: auto;
+}
+
+.project-name {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project-about {
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.82);
+}
+
+.project-visit {
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.project-visit::after {
+  content: "\a0\2192";
+}
+
+@keyframes nudge {
+  50% {
+    translate: 0 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .next svg {
+    animation: nudge 2.4s ease-in-out infinite;
+  }
 }
