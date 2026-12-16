@@ -1,7 +1,7 @@
 import { Group, LinearSRGBColorSpace, PerspectiveCamera, Scene, WebGLRenderer } from "three";
 import { FRAME, LOOP_SECONDS, REFERENCE_DISTANCE, UNITS_PER_WORLD } from "./config.js";
 import { LAYERS } from "./layout.js";
-import { createMotes, createRays, createSprite } from "./sprites.js";
+import { createImage, createSunbeams, loadTexture } from "./sprites.js";
 
 const TAU = Math.PI * 2;
 const OVERSCAN = 1.035;
@@ -9,27 +9,23 @@ const MAX_PIXEL_RATIO = 2;
 const GROUND_BIAS = 0.62;
 const HALF_HEIGHT = FRAME.height / UNITS_PER_WORLD / 2;
 
-function buildScene(shared) {
+async function buildScene(shared) {
+  const textures = await Promise.all(LAYERS.map((layer) => loadTexture(layer.image)));
   const scene = new Scene();
   LAYERS.forEach((layer, order) => {
     const scale = layer.depth / REFERENCE_DISTANCE;
     const group = new Group();
     group.position.z = -layer.depth;
     group.scale.setScalar(scale);
-    const object =
-      layer.kind === "rays"
-        ? createRays(layer, shared)
-        : layer.kind === "motes"
-          ? createMotes(layer, shared, scale)
-          : createSprite(layer, shared);
-    object.renderOrder = order;
-    group.add(object);
+    group.renderOrder = order;
+    const create = layer.kind === "sunbeams" ? createSunbeams : createImage;
+    group.add(...create(layer, textures[order], shared, scale));
     scene.add(group);
   });
   return scene;
 }
 
-export function createForest(canvas) {
+export async function createForest(canvas) {
   const renderer = new WebGLRenderer({ canvas, powerPreference: "high-performance" });
   renderer.outputColorSpace = LinearSRGBColorSpace;
   renderer.setClearColor("#1c3328");
@@ -38,16 +34,8 @@ export function createForest(canvas) {
   const shared = {
     theta: { value: 0 },
     pixelsPerUnit: { value: 1 },
-    resolution: Math.min(
-      1.5,
-      Math.max(
-        0.7,
-        (window.innerHeight * pixelRatio) / FRAME.height,
-        (window.innerWidth * pixelRatio) / FRAME.width,
-      ),
-    ),
   };
-  const scene = buildScene(shared);
+  const scene = await buildScene(shared);
 
   const slope = HALF_HEIGHT / REFERENCE_DISTANCE / OVERSCAN;
   const camera = new PerspectiveCamera(
@@ -101,5 +89,8 @@ export function createForest(canvas) {
     if (still) render(0);
   });
   resize();
-  requestAnimationFrame(frame);
+  requestAnimationFrame((milliseconds) => {
+    frame(milliseconds);
+    canvas.dataset.ready = "";
+  });
 }
