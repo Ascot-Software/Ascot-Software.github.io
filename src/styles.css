@@ -1,0 +1,318 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2")
+    format("woff2");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --backdrop: linear-gradient(#2f5746, #1c3328 60%, #16241c);
+}
+
+body {
+  position: relative;
+  margin: 0;
+  background: var(--backdrop) fixed;
+  color: #fff;
+}
+
+#forest {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  height: 100lvh;
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+}
+
+#forest[data-ready] {
+  opacity: 1;
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: var(--backdrop);
+  transition:
+    opacity 0.8s ease-out 0.25s,
+    visibility 0s 1.05s;
+  animation: uncover 0.8s ease-out 15s forwards;
+}
+
+.loader svg {
+  width: clamp(6rem, 22vmin, 9rem);
+  overflow: visible;
+  transition: opacity 0.3s ease-out;
+}
+
+.loader[data-done],
+.loader[data-done] svg {
+  opacity: 0;
+}
+
+.loader[data-done] {
+  visibility: hidden;
+}
+
+.loader path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+}
+
+@keyframes uncover {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@keyframes trace {
+  0% {
+    stroke-dashoffset: 1.02;
+  }
+
+  40%,
+  53% {
+    stroke-dashoffset: 0;
+  }
+
+  93%,
+  100% {
+    stroke-dashoffset: -1.02;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #forest,
+  .loader,
+  .loader svg {
+    transition: none;
+  }
+}
+
+.brand {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  padding: clamp(1rem, 2.4vw, 2rem);
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: clamp(1.2rem, 0.95rem + 0.7vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow:
+    0.04em 0.05em 0 rgb(14 34 25 / 0.85),
+    0 0.1em 0.6em rgb(8 26 19 / 0.7);
+}
+
+.brand img {
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0.07em #fff;
+  filter: drop-shadow(0 0.15em 0.5em rgb(8 26 19 / 0.5));
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  padding-bottom: calc(clamp(1.25rem, 5vw, 4rem) + 6vh);
+}
+
+.mission {
+  margin: 0;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: clamp(2.1rem, min(10vw, 12vh), 9rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+  opacity: calc(1 - var(--scroll, 0) * 2.5);
+  text-shadow:
+    0.03em 0.04em 0 rgb(14 34 25 / 0.85),
+    0 0.08em 0.5em rgb(8 26 19 / 0.6);
+}
+
+.mission span {
+  display: block;
+}
+
+.next {
+  position: absolute;
+  bottom: clamp(1rem, 4vh, 2.5rem);
+  left: 50%;
+  padding: 0.75rem;
+  translate: -50% 0;
+  opacity: calc(1 - var(--scroll, 0) * 6);
+  color: #fff;
+  filter: drop-shadow(0 0.1rem 0.35rem rgb(8 26 19 / 0.8));
+}
+
+.next svg {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.work {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(5rem, 14vh, 8rem) clamp(1.25rem, 5vw, 4rem);
+}
+
+.work h2 {
+  margin: 0;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: clamp(1.6rem, 1.1rem + 2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow:
+    0.04em 0.05em 0 rgb(14 34 25 / 0.85),
+    0 0.1em 0.6em rgb(8 26 19 / 0.7);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: clamp(0.8rem, 4vw, 1.75rem);
+  row-gap: 0.4rem;
+  align-items: center;
+  max-width: 36rem;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 1.25rem;
+  background: rgb(16 38 28 / 0.55);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 1.25rem 3rem rgb(8 26 19 / 0.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease-out,
+    border-color 0.2s ease-out;
+}
+
+.project:hover,
+.project:focus-visible {
+  border-color: rgb(255 255 255 / 0.6);
+  background: rgb(16 38 28 / 0.45);
+}
+
+.project:focus-visible,
+.next:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.project img {
+  grid-row: span 3;
+  width: clamp(2.75rem, 14vw, 5rem);
+  height: auto;
+}
+
+.project-name {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project-about {
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.9);
+}
+
+.project-visit {
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.project-visit::after {
+  content: "\a0\2192";
+}
+
+@keyframes nudge {
+  50% {
+    translate: 0 0.4rem;
+  }
+}
+
+.copyright {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: clamp(1rem, 2.4vw, 2rem);
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: clamp(0.9rem, 0.8rem + 0.3vw, 1.05rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow:
+    0.04em 0.05em 0 rgb(14 34 25 / 0.85),
+    0 0.1em 0.6em rgb(8 26 19 / 0.7);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .next svg {
+    animation: nudge 2.4s ease-in-out infinite;
+  }
+
+  .loader path {
+    animation: trace 3.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+}

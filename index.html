@@ -10,195 +10,79 @@
     <meta name="apple-mobile-web-app-title" content="Ascot Software" />
     <meta
       name="description"
-      content="Ascot Software builds dependable, AI-enabled systems and software for healthcare and real estate teams."
+      content="AI is complex, we make it simple, with tools that anyone (yes anyone) can use."
     />
-    <meta name="theme-color" content="#f6f2eb" />
+    <meta name="theme-color" content="#1c3328" />
     <title>Ascot Software</title>
     <link rel="canonical" href="https://ascotsoftware.com/" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ascot Software" />
     <meta property="og:title" content="Ascot Software" />
     <meta
       property="og:description"
-      content="Ascot Software builds dependable, AI-enabled systems and software for healthcare and real estate teams."
+      content="AI is complex, we make it simple, with tools that anyone (yes anyone) can use."
     />
     <meta property="og:url" content="https://ascotsoftware.com/" />
     <meta property="og:image" content="https://ascotsoftware.com/logo.png" />
 
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Ascot Software" />
     <meta
       name="twitter:description"
-      content="Ascot Software builds dependable, AI-enabled systems and software for healthcare and real estate teams."
+      content="AI is complex, we make it simple, with tools that anyone (yes anyone) can use."
     />
     <meta name="twitter:image" content="https://ascotsoftware.com/logo.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Elms+Sans:wght@300;400;500;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <noscript>
+      <style>
+        .loader {
+          display: none !important;
+        }
+      </style>
+    </noscript>
   </head>
-  <body class="bg-background text-foreground antialiased w-full h-screen">
-    <main
-      class="home-main relative flex flex-1 items-center justify-center w-full h-full lg:overflow-hidden lg:p-20"
-    >
-      <h1 class="sr-only">Ascot Software</h1>
-      <div
-        id="nav"
-        class="items-center justify-center h-full max-w-400 min-h-175 max-h-190 hidden lg:flex"
-      >
-        <a
-          href="/healthcare/"
-          aria-label="Healthcare division"
-          class="split-panel group relative block h-full flex-1 -skew-x-12 overflow-hidden bg-orange-200 outline-none transition-[translate,box-shadow,opacity,scale] duration-500 ease-out touch-manipulation hover:z-20 hover:-translate-y-3 hover:scale-[1.03] hover:shadow-[0_35px_70px_-25px_rgba(40,24,0,0.55)] focus-visible:z-20 focus-visible:-translate-y-3 focus-visible:scale-[1.03] focus-visible:ring-4 focus-visible:ring-re-red/70"
-        >
-          <span
-            class="pointer-events-none absolute inset-0 z-0 bg-linear-to-br from-white/20 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
-          ></span>
-          <h2
-            aria-hidden="true"
-            class="absolute top-0 left-0 text-background text-[18rem] z-10 skew-x-12 transition-opacity duration-500 group-hover:opacity-20 group-focus-visible:opacity-20"
-          >
-            Ascot
-          </h2>
-          <h2
-            aria-hidden="true"
-            class="absolute bottom-0 left-[49%] text-background text-[18rem] z-10 skew-x-12 transition-opacity duration-500 group-hover:opacity-20 group-focus-visible:opacity-20"
-          >
-            Software
-          </h2>
-          <div
-            class="pointer-events-none absolute inset-0 z-20 flex translate-y-8 skew-x-12 flex-col items-center justify-center gap-4 px-8 text-center opacity-0 transition-[opacity,translate] duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
-          >
-            <span
-              class="text-xs font-bold uppercase tracking-[0.45em] text-foreground/55"
-              >Division</span
-            >
-            <span
-              class="text-5xl font-bold leading-[0.95] tracking-tight text-foreground md:text-6xl lg:text-7xl"
-              >Healthcare</span
-            >
-            <span
-              class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.25em] text-accent-strong/75"
-            >
-              Enter
-              <span
-                class="transition-transform duration-300 ease-out group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5"
-                >&rarr;</span
-              >
-            </span>
-          </div>
+  <body>
+    <canvas id="forest" aria-hidden="true"></canvas>
+    <div class="loader">
+      <svg viewBox="0 0 89 72" role="img" aria-label="Loading">
+        <path
+          pathLength="1"
+          d="M17 66H35Q40 66 37.76 61.53L34.24 54.47Q32 50 37 50H58Q63 50 60 46L30.9 7.2Q30 6 29.1 7.2L6.9 36.8Q6 38 7.5 38H81.5Q83 38 82.1 36.8L65.9 15.2Q65 14 64.1 15.2L59 22"
+        />
+      </svg>
+    </div>
+    <h1 class="brand">
+      <img src="/logo-lg.png" alt="" width="512" height="512" />
+      Ascot Software
+    </h1>
+    <main>
+      <section class="hero">
+        <p class="mission">
+          <span>AI is complex</span>
+          <span>we make it simple</span>
+        </p>
+        <a class="next" href="#work" aria-label="See what we're working on">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M5 9l7 7 7-7" />
+          </svg>
         </a>
-        <a
-          href="/real-estate/"
-          aria-label="Real Estate division"
-          class="split-panel group relative block h-full flex-1 -skew-x-12 overflow-hidden bg-re-green outline-none transition-[translate,box-shadow,opacity,scale] duration-500 ease-out touch-manipulation hover:z-20 hover:-translate-y-3 hover:scale-[1.03] hover:shadow-[0_35px_70px_-25px_rgba(3,30,22,0.6)] focus-visible:z-20 focus-visible:-translate-y-3 focus-visible:scale-[1.03] focus-visible:ring-4 focus-visible:ring-white/70"
-        >
-          <span
-            class="pointer-events-none absolute inset-0 z-0 bg-gradient-to-br from-white/15 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
-          ></span>
-          <h2
-            aria-hidden="true"
-            class="absolute top-0 -left-full text-background text-[18rem] z-10 skew-x-12 transition-opacity duration-500 group-hover:opacity-20 group-focus-visible:opacity-20"
-          >
-            Ascot
-          </h2>
-          <h2
-            aria-hidden="true"
-            class="absolute bottom-0 left-[-51%] text-background text-[18rem] z-10 skew-x-12 transition-opacity duration-500 group-hover:opacity-20 group-focus-visible:opacity-20"
-          >
-            Software
-          </h2>
-          <div
-            class="pointer-events-none absolute inset-0 z-20 flex translate-y-8 skew-x-12 flex-col items-center justify-center gap-4 px-8 text-center opacity-0 transition-[opacity,translate] duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
-          >
-            <span
-              class="text-xs font-bold uppercase tracking-[0.45em] text-white/65"
-              >Division</span
-            >
-            <span
-              class="text-5xl font-bold leading-[0.95] tracking-tight text-white md:text-6xl lg:text-7xl"
-              >Real Estate</span
-            >
-            <span
-              class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.25em] text-re-red/80"
-            >
-              Enter
-              <span
-                class="transition-transform duration-300 ease-out group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5"
-                >&rarr;</span
-              >
-            </span>
-          </div>
+      </section>
+      <section class="work" id="work">
+        <h2>What we're working on</h2>
+        <a class="project" href="https://www.lithoscloud.com">
+          <img src="/lithos-logo.png" alt="" width="713" height="813" />
+          <span class="project-name">Lithos</span>
+          <span class="project-about">
+            The AI-native workspace where people unleash the full potential of agentic work.
+          </span>
+          <span class="project-visit">Visit lithoscloud.com</span>
         </a>
-      </div>
-      <div id="nav-mobile" class="flex flex-col w-full h-full lg:hidden">
-        <a
-          href="/healthcare/"
-          aria-label="Healthcare division"
-          class="relative flex flex-col items-center justify-end w-full flex-1 overflow-hidden bg-orange-200 outline-none pb-2"
-        >
-          <div
-            class="pointer-events-none mb-10 flex flex-col items-center justify-center gap-4 px-8 text-center"
-          >
-            <span
-              class="text-xs font-bold uppercase tracking-[0.45em] text-foreground/55"
-              >Division</span
-            >
-            <span
-              class="text-5xl font-bold leading-[0.95] tracking-tight text-foreground md:text-6xl lg:text-7xl"
-              >Healthcare</span
-            >
-            <span
-              class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.25em] text-accent-strong/75"
-            >
-              Enter
-              <span>&rarr;</span>
-            </span>
-          </div>
-          <h2 class="text-[6rem] leading-[0.95] tracking-tight text-white">
-            Ascot
-          </h2>
-        </a>
-        <a
-          href="/real-estate/"
-          aria-label="Real Estate division"
-          class="relative flex flex-col items-center justify-start w-full flex-1 overflow-hidden bg-re-green outline-none pt-2"
-        >
-          <h2 class="text-[6rem] leading-[0.95] tracking-tight text-white">
-            Software
-          </h2>
-          <div
-            class="pointer-events-none mt-10 flex flex-col items-center justify-center gap-4 px-8 text-center"
-          >
-            <span
-              class="text-xs font-bold uppercase tracking-[0.45em] text-white/65"
-              >Division</span
-            >
-            <span
-              class="text-5xl font-bold leading-[0.95] tracking-tight text-white md:text-6xl lg:text-7xl"
-              >Real Estate</span
-            >
-            <span
-              class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.25em] text-re-red/80"
-            >
-              Enter
-              <span>&rarr;</span>
-            </span>
-          </div>
-        </a>
-      </div>
+      </section>
     </main>
-    <div
-      id="load-gate"
-      class="absolute inset-0 z-50 bg-background transition-opacity duration-300"
-    ></div>
+    <footer class="copyright">© 2026 Ascot Software</footer>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
