@@ -57,8 +57,12 @@ How it works:
   screens crop the sides.
 - **Scrolling.** As the page scrolls down its first screen, the camera lowers and moves forward, so
   near layers rise faster than far ones. The forward move keeps every layer's bottom edge in place.
+- **Loading.** A full-screen layer in `index.html` covers the page while the scene loads. Its
+  mountain mark is one SVG line that draws, holds, then erases from its start, in a loop. The layer
+  fades out when the scene is ready or fails to load, and after 15 seconds if the script never
+  runs. It is hidden when scripts are off.
 - **Reduced motion.** The scene renders one still frame when the visitor asks for less motion, and
-  does not move with scrolling.
+  does not move with scrolling. The loading mark is shown complete and still.
 
 To replace the artwork, export each layer at the same framing, crop it to its artwork and
 overwrite the file in `src/forest/layers/`. Update its `bounds` in `layout.js` when the crop moves.

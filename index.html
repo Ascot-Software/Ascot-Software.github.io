@@ -34,9 +34,26 @@
       content="AI is complex, we make it simple, with tools that anyone (yes anyone) can use."
     />
     <meta name="twitter:image" content="https://ascotsoftware.com/logo.png" />
+
+    <link rel="stylesheet" href="/src/styles.css" />
+    <noscript>
+      <style>
+        .loader {
+          display: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <canvas id="forest" aria-hidden="true"></canvas>
+    <div class="loader">
+      <svg viewBox="0 0 89 72" role="img" aria-label="Loading">
+        <path
+          pathLength="1"
+          d="M17 66H35Q40 66 37.76 61.53L34.24 54.47Q32 50 37 50H58Q63 50 60 46L30.9 7.2Q30 6 29.1 7.2L6.9 36.8Q6 38 7.5 38H81.5Q83 38 82.1 36.8L65.9 15.2Q65 14 64.1 15.2L59 22"
+        />
+      </svg>
+    </div>
     <h1 class="brand">
       <img src="/logo-lg.png" alt="" width="512" height="512" />
       Ascot Software
